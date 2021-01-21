@@ -23,3 +23,10 @@
 **NOTE**
 append  `| search is_scheduled=1` to search for scheduled searches
 
+## Current User's Views
+```
+| rest /servicesNS/-/-/data/ui/viers
+| search [ | rest splunk_server=local /services/authentication/current-context
+    | fields username
+    | rename username AS eai:acl.owner ]
+```
